@@ -7,7 +7,7 @@ while True:
     print("3. Check Result")
     print("4. Exit")
 
-    choice = input("Enter your choice")
+    choice = input("Enter your choice : ")
     if choice > 0 and choice <=4:
         #add student 
         if choice == "1":
@@ -41,6 +41,3 @@ while True:
 
     else:
         print("INVALID CHOICE")
-
-
-    
