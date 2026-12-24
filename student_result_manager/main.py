@@ -15,6 +15,7 @@ while True:
         marks = marks(input("Enter marks: "))
         student[name] = marks 
         print(f"{name} Successfully Added!")
+    
     #View Student
     elif choice == '2':
 
