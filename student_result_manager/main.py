@@ -23,15 +23,18 @@ while True:
             for name, marks in student.items():
                 print(name, ":", marks)
 
-    #Check Result 
+    # Check Result
     elif choice == 3:
-        s_name = input("Enter the name of the student to check result : ")
-        marks = student[name]
+        s_name = input("Enter the name of the student to check result: ")
+
         if s_name in student:
-            if marks > 40:
-                print("Pass", marks)
+            s_marks = student[s_name]
+
+            if s_marks >= 40:
+                print("Pass", s_marks)
             else:
-                print("Fail", marks)
+                print("Fail", s_marks)
+
         else:
             print("Student not found")
 
