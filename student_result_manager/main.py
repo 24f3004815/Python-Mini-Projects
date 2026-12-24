@@ -32,6 +32,8 @@ while True:
                 print("Pass", marks)
             else:
                 print("Fail", marks)
+        else:
+            print("Student not found")
 
     #exit code 
     elif choice == 4:
