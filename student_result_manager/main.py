@@ -11,7 +11,7 @@ while True:
     #add student 
     if choice == 1:
         name = input("Enter student name: ")
-        marks = marks(input("Enter marks: "))
+        marks = int(input("Enter marks: "))
         student[name] = marks 
         print(f"{name} Successfully Added!")
     
