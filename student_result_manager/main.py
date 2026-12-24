@@ -7,7 +7,7 @@ while True:
     print("3. Check Result")
     print("4. Exit")
 
-    choice = input("Enter your choice : ")
+    choice = int(input("Enter your choice : "))
     #add student 
     if choice == 1:
         name = input("Enter student name: ")
