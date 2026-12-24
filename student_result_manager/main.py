@@ -1,7 +1,7 @@
 student = {}
 
 while True:
-    print("-----STUDENT MANAGER APP-----")
+    print("\n-----STUDENT MANAGER APP-----")
     print("1. Add Student")
     print("2. View student")
     print("3. Check Result")
