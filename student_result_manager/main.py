@@ -26,12 +26,12 @@ while True:
     #Check Result 
     elif choice == 3:
         s_name = input("Enter the name of the student to check result : ")
-        if student[marks]>40:
-            print("Pass", marks)
-        elif student[marks]<40:
-            print("Fail", marks)
-        else:
-            print("Student not found")
+        marks = student[name]
+        if s_name in student:
+            if marks > 40:
+                print("Pass", marks)
+            else:
+                print("Fail", marks)
 
     #exit code 
     elif choice == 4:
