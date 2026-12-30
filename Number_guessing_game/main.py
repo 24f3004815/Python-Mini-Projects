@@ -34,6 +34,4 @@ while True:
     elif choice == 'n':
         break 
     else:
-        print("Invalid INPUT")
-
-    
+        print("Invalid INPUT")    
