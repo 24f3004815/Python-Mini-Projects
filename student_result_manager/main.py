@@ -70,7 +70,7 @@ while True:
     # Exit
     elif choice == 4:
         print("--- Thank You for coming ---")
-        break
+        exit()
 
     # Invalid menu choice
     else:
