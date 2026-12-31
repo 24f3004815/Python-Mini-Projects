@@ -59,3 +59,54 @@ def play_round(user_choice: str) -> None:
     st.session_state.history = st.session_state.history[:10]
 
 
+st.title("Rock, Paper, Scissors")
+st.caption("Pick a move to play against the computer and track your session score.")
+
+# Scoreboard
+c1, c2, c3 = st.columns(3)
+c1.metric("You", st.session_state.scores["user"])
+c2.metric("Ties", st.session_state.scores["ties"])
+c3.metric("Computer", st.session_state.scores["computer"])
+
+st.divider()
+
+# Move buttons
+st.subheader("Choose your move")
+btn_cols = st.columns(3)
+for col, (move, emoji) in zip(btn_cols, CHOICES.items()):
+    with col:
+        if st.button(f"{emoji} {move}", use_container_width=True, key=f"btn_{move}"):
+            play_round(move)
+
+# Latest round result
+last = st.session_state.last_round
+if last:
+    st.divider()
+    r1, r2 = st.columns(2)
+    r1.markdown(f"**Your choice:** {CHOICES[last['user']]} {last['user']}")
+    r2.markdown(f"**Computer choice:** {CHOICES[last['computer']]} {last['computer']}")
+
+    if last["outcome"] == "user":
+        st.success(last["message"])
+    elif last["outcome"] == "computer":
+        st.error(last["message"])
+    else:
+        st.info(last["message"])
+
+# Controls & recent history
+with st.sidebar:
+    st.header("Controls")
+    if st.button("Reset Scoreboard", use_container_width=True):
+        st.session_state.scores = {"user": 0, "computer": 0, "ties": 0}
+        st.session_state.history = []
+        st.session_state.last_round = None
+        st.rerun()
+
+    st.subheader("Recent Rounds")
+    if st.session_state.history:
+        for entry in st.session_state.history:
+            st.write(f"- {entry}")
+    else:
+        st.caption("No rounds played yet.")
+
+
